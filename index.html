@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бриф на разработку</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        body {
+            font-family: sans-serif;
+            background-color: var(--tg-theme-bg-color, #fff);
+            color: var(--tg-theme-text-color, #000);
+            padding: 20px;
+        }
+        h2 { text-align: center; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            box-sizing: border-box;
+            background-color: var(--tg-theme-secondary-bg-color, #f0f0f0);
+            color: var(--tg-theme-text-color, #000);
+        }
+        button {
+            width: 100%;
+            padding: 15px;
+            margin-top: 20px;
+            background-color: var(--tg-theme-button-color, #3390ec);
+            color: var(--tg-theme-button-text-color, #fff);
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <h2>🚀 Новый заказ</h2>
+    
+    <label>Название компании</label>
+    <input type="text" id="company" placeholder="ООО Ромашка">
+
+    <label>Выберите тариф</label>
+    <select id="tariff">
+        <option value="Start">Подписка Start</option>
+        <option value="Pro">Подписка Pro</option>
+        <option value="Individual">Индивидуальный</option>
+    </select>
+
+    <label>Описание задачи</label>
+    <textarea id="task" rows="4" placeholder="Что нужно сделать?"></textarea>
+
+    <button id="sendBtn">Отправить заявку</button>
+
+    <script>
+        let tg = window.Telegram.WebApp;
+        tg.expand(); // Раскрыть на весь экран
+
+        let sendBtn = document.getElementById("sendBtn");
+
+        sendBtn.addEventListener("click", () => {
+            let company = document.getElementById("company").value;
+            let tariff = document.getElementById("tariff").value;
+            let task = document.getElementById("task").value;
+
+            if (!company || !task) {
+                alert("Пожалуйста, заполните все поля");
+                return;
+            }
+
+            // Формируем данные для отправки боту
+            let data = JSON.stringify({
+                company: company,
+                tariff: tariff,
+                task: task
+            });
+
+            // Отправляем данные боту и закрываем окно
+            tg.sendData(data);
+        });
+    </script>
+</body>
+</html>
